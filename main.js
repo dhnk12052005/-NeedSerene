@@ -880,6 +880,14 @@ function createBasementExpansion() {
   lamp.position.set(startX + width - 1.0, 0.35, 1.35);
   group.add(lamp);
 
+  const giantLamp = createMagicFlameLamp(0x84f7ff, 2.9);
+  giantLamp.name = 'five-times larger lower hall magic flame lamp';
+  giantLamp.position.set(startX + 4.65, 0.12, 1.26);
+  const giantLampGlow = new THREE.PointLight(0x9ff4ff, 4.2, 9.5, 1.45);
+  giantLampGlow.position.set(0, 1.05, 0);
+  giantLamp.add(giantLampGlow);
+  group.add(giantLamp);
+
   // Den chum nay treo o tran khu tang ham mo rong, dung de soi vung cho cho moi duoc dua xuong.
   const lowerChandelier = createFlameChandelier(1.08);
   lowerChandelier.name = 'expanded basement ceiling flame chandelier';
@@ -888,6 +896,19 @@ function createBasementExpansion() {
   dogAreaLight.position.set(0, -0.56, 0.05);
   lowerChandelier.add(dogAreaLight);
   group.add(lowerChandelier);
+
+  const lowerBackPortal = createMagicPortal();
+  lowerBackPortal.name = 'lower floor back wall magic portal';
+  lowerBackPortal.position.set(6.35, 1.25, ROOM_BACK_Z + 0.32);
+  lowerBackPortal.scale.setScalar(1.16);
+  group.add(lowerBackPortal);
+
+  const dogSidePortal = createMagicPortal();
+  dogSidePortal.name = 'side wall portal beside dog';
+  dogSidePortal.position.set(startX + width - 1.45, 1.2, 1.42);
+  dogSidePortal.rotation.y = -Math.PI / 2 + 0.16;
+  dogSidePortal.scale.setScalar(1.12);
+  group.add(dogSidePortal);
 
   return group;
 }
@@ -933,11 +954,6 @@ function createGroundFloor() {
   const counterLamp = createMagicFlameLamp(0xffb85c, 0.62);
   counterLamp.position.set(-1.95, 0.28, 0.95);
   group.add(counterLamp);
-
-  const portal = createMagicPortal();
-  portal.position.set(0.95, 1.25, ROOM_BACK_Z + 0.32);
-  portal.scale.setScalar(1.16);
-  group.add(portal);
 
   const stairs = createMagicStoneStairs();
   state.groups.uiMagicGroup.add(stairs);
